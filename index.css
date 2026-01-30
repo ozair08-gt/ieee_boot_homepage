@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark theme - primary palette */
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 10%;
+    --card-foreground: 210 40% 98%;
+    --card-hover: 222 47% 14%;
+
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 6%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 20%;
+    --input: 217 33% 17%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.75rem;
+
+    /* Track accent colors */
+    --track-algoverse: 217 91% 60%;
+    --track-webwizard: 33 95% 55%;
+    --track-neural: 270 70% 60%;
+    --track-waveworks: 160 70% 45%;
+
+    /* Custom surfaces */
+    --surface-elevated: 222 47% 12%;
+    --surface-glass: 222 47% 15%;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .track-card {
+    @apply rounded-2xl p-4 transition-all duration-300;
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+
+  .track-card-active {
+    background: hsl(var(--surface-glass));
+    border: 1px solid hsl(var(--border));
+  }
+
+  .badge-label {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium uppercase tracking-wider rounded-full;
+    background: hsl(var(--secondary) / 0.5);
+  }
+
+  .bullet-point {
+    @apply flex items-center gap-2 text-sm text-muted-foreground;
+  }
+
+  .bullet-point::before {
+    content: '';
+    @apply w-1.5 h-1.5 rounded-full bg-current;
+  }
+}
